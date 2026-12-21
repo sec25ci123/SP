@@ -27,7 +27,7 @@ jobs:
           gradle-version: '8.9'
 
       - name: Build APK
-        run: cd android && gradle assembleDebug
+        run: cd android && gradle --settings-file settings.gradle.kts assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
