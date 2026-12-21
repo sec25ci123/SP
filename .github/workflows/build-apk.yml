@@ -26,11 +26,17 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Check Android files
-        run: ls -la android
+      - name: Check settings file location
+        run: |
+          pwd
+          find . -name "settings.gradle.kts" -print
+          ls -la
+          ls -la android
 
       - name: Build APK
-        run: gradle -c android/settings.gradle.kts -p android assembleDebug
+        run: |
+          cd android
+          gradle assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
