@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - 'android/**'
+      - 'Android/**'
       - '.github/workflows/build-apk.yml'
 
 jobs:
@@ -26,20 +26,12 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Check settings file location
-        run: |
-          pwd
-          find . -name "settings.gradle.kts" -print
-          ls -la
-          ls -la android
-
       - name: Build APK
-        run: |
-          cd android
-          gradle assembleDebug
+        working-directory: Android
+        run: gradle assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: SentraPulse-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          path: Android/app/build/outputs/apk/debug/app-debug.apk
