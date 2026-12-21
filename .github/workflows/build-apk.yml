@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - 'Android/**'
+      - 'android/**'
       - '.github/workflows/build-apk.yml'
 
 jobs:
@@ -26,20 +26,16 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Inspect Android project
-        working-directory: Android
-        run: |
-          pwd
-          find . -maxdepth 4 -type f -print
-          echo "Checking Gradle projects..."
-          gradle projects
+      - name: Check project
+        working-directory: android
+        run: gradle projects
 
       - name: Build APK
-        working-directory: Android
+        working-directory: android
         run: gradle assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: SentraPulse-APK
-          path: Android/app/build/outputs/apk/debug/app-debug.apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
